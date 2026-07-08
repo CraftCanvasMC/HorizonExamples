@@ -1,8 +1,11 @@
+import xyz.jpenilla.resourcefactory.bukkit.BukkitPluginYaml
+
 plugins {
     `java-library`
     id("io.canvasmc.weaver.userdev") version "2.+"
     id("io.canvasmc.horizon") version "1.0.+"
     id("xyz.jpenilla.run-paper") version "3.0.2" // Adds run tasks for testing
+    id("xyz.jpenilla.resource-factory") version "1.3.1" // Generates paper-plugin.yml based on the Gradle config
 }
 
 group = "io.canvasmc.horizon"
@@ -35,6 +38,22 @@ tasks {
 // Configure horizon gradle plugin settings - for full overview of all possible configurations
 // search here https://github.com/CraftCanvasMC/Horizon/blob/main/gradle-plugin/src/main/kotlin/io/canvasmc/horizon/extension/HorizonExtension.kt
 horizon {
+    // Adds a plugin source set which has access to classes from the main source set but not the other way around.
+    // Intended for bundling paper plugins inside horizon plugins
+    splitPluginSourceSets()
     // Configure your AT file location
     accessTransformerFiles = files("src/main/resources/wideners.at")
+}
+
+// Configure paper-plugin.yml generation
+// - name, version, and description are inherited from the Gradle project.
+sourceSets.named("plugin") {
+    resourceFactory {
+        paperPluginYaml {
+            main = "io.canvasmc.horizon.horizonexamples.ExampleHorizonPaperPlugin"
+            load = BukkitPluginYaml.PluginLoadOrder.STARTUP
+            authors.add("Author")
+            apiVersion = "26.1.2"
+        }
+    }
 }
