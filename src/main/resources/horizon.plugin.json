@@ -1,0 +1,36 @@
+{
+  "name": "ExamplePlugin",
+  "version": "1.0.0-SNAPSHOT",
+  "description": "Hello world",
+  "entrypoints": [
+    {
+      "server_main": "io.canvasmc.horizon.horizonexamples.ServerMain"
+    },
+    {
+      "plugin_main": "io.canvasmc.horizon.horizonexamples.HorizonExamplePlugin"
+    },
+    {
+      "bootstrapper": "io.canvasmc.horizon.horizonexamples.ExampleBootstrapper"
+    },
+    {
+      "loader": "io.canvasmc.horizon.horizonexamples.ExampleLoader"
+    }
+  ],
+  "transformers": [
+    "io.canvasmc.horizon.horizonexamples.TransformerExample"
+  ],
+  "authors": [
+    "CanvasMC"
+  ],
+  "load_datapack_entry": false,
+  "is_hybrid": false,
+  "mixins": [
+    "mixins.Example.json"
+  ],
+  "dependencies": {
+    "minecraft": ">=1.21"
+  },
+  "wideners": [
+    "widener.at"
+  ]
+}
