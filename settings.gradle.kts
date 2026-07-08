@@ -10,3 +10,5 @@ plugins {
 }
 
 rootProject.name = "HorizonExamples"
+
+include("example_26_1_2")
