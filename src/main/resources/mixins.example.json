@@ -1,0 +1,6 @@
+{
+  "mixins": [
+    "ExampleMixin"
+  ],
+  "package": "io.canvasmc.horizon.horizonexamples.mixin"
+}
